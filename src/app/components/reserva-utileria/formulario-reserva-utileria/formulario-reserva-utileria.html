@@ -1,0 +1,21 @@
+<p class="resumen">Reserva #{{ reserva().id }} · {{ reserva().fecha }} · {{ reserva().estado }}</p>
+@if (iniciada) {
+  <p class="alert alert-info" role="status">La reserva ya comenzó. La edición de sus implementos está cerrada.</p>
+} @else if (!detalle() && opciones.length === 0) {
+  <p class="alert alert-info" role="status">No quedan implementos activos y compatibles para agregar a esta reserva.</p>
+} @else {
+  <form #elemento class="panel-deportivo formulario-admin" [formGroup]="form" (ngSubmit)="guardar(elemento)" novalidate>
+    @if (detalle(); as d) { <p><strong>Implemento</strong> · {{ nombre || 'Implemento ' + d.utileriaId }}</p> }
+    @else {
+      <div><label for="implemento">Implemento</label><select id="implemento" formControlName="utileriaId" [attr.aria-invalid]="c.utileriaId.touched && c.utileriaId.invalid">
+        <option [ngValue]="null">Selecciona un implemento</option>
+        @for (u of opciones; track u.id) { <option [ngValue]="u.id">{{ u.nombre }}</option> }
+      </select>@if (mensaje(c.utileriaId); as m) { <small class="error-campo">{{ m }}</small> }</div>
+    }
+    <div><label for="cantidad">Cantidad</label><input id="cantidad" type="number" min="1" step="1" formControlName="cantidad" [attr.aria-invalid]="c.cantidad.touched && c.cantidad.invalid">
+      @if (mensaje(c.cantidad, 'Ingresa una cantidad entera positiva.'); as m) { <small class="error-campo">{{ m }}</small> }</div>
+    @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+    <div class="acciones-reserva"><button type="submit" class="btn btn-primary" [disabled]="accion.ocupada() || accion.incierta()">Guardar implemento</button>
+      <a class="btn btn-outline-primary" [routerLink]="['/admin/reservas', reserva().id, 'utileria']" queryParamsHandling="preserve">Volver al listado</a></div>
+  </form>
+}

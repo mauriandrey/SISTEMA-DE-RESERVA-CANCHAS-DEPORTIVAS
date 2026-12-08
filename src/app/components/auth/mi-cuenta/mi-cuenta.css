@@ -1,0 +1,3 @@
+.ficha { background: white; border: 1px solid var(--borde); border-radius: 1rem; max-width: 42rem; padding: clamp(1.5rem, 5vw, 3rem); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .65rem 1.5rem; margin: 1.5rem 0; }
+dt { color: var(--suave); } dd { margin: 0; overflow-wrap: anywhere; }

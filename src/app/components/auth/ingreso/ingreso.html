@@ -1,0 +1,18 @@
+<section class="ancho pagina acceso">
+  <a class="enlace volver" routerLink="/"><span aria-hidden="true">←</span> Inicio</a>
+  <article class="tarjeta">
+    <h1>Iniciar sesión</h1>
+    @if (registroCompleto) { <p class="alert alert-success" role="status">Cuenta creada. Ya puedes ingresar con tu usuario y contraseña.</p> }
+    @else if (expirada) { <p class="alert alert-warning" role="status">Tu sesión ha expirado. Inicia sesión de nuevo para continuar.</p> }
+    @else if (volver) { <p class="alert alert-info" role="status">Inicia sesión para abrir esta página.</p> }
+    <form #elemento [formGroup]="formulario" (ngSubmit)="ingresar(elemento)" novalidate>
+      <app-campo-acceso nombre="username" etiqueta="Nombre de usuario" autocompletar="username"
+        [control]="formulario.controls.username" [error]="mensajeCampo(formulario.controls.username)" />
+      <app-campo-acceso nombre="password" etiqueta="Contraseña" tipo="password" autocompletar="current-password"
+        [control]="formulario.controls.password" [error]="mensajeCampo(formulario.controls.password)" />
+      @if (error()) { <p class="alert alert-danger" role="alert">{{ error() }}</p> }
+      <button class="btn btn-primary" type="submit" [disabled]="enviando()">{{ enviando() ? 'Ingresando…' : 'Iniciar sesión' }}</button>
+    </form>
+    <p class="pie-form">¿Aún no tienes cuenta? <a routerLink="/registro" [queryParams]="{ volver: volver }">Registrarse</a></p>
+  </article>
+</section>

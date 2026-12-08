@@ -1,1 +1,60 @@
-/* You can add global styles to this file, and also import other style files */
+@font-face {
+  font-family: 'DM Sans'; font-style: normal; font-weight: 100 1000; font-display: swap;
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2') format('woff2');
+}
+:root {
+  --fondo: #f5f7f6; --superficie: #fff; --tinta: #1e2a2f; --suave: #4c6059; --borde: #d6dfd9;
+  --accion: #17604f; --foco: #205a88; --exito: #24633c; --aviso: #805600; --peligro: #a33232;
+  --fuente: 'DM Sans', system-ui, sans-serif; --titular: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --bs-body-font-family: var(--fuente); --bs-body-color: var(--tinta); --bs-body-bg: var(--fondo);
+  --bs-border-color: var(--borde); --bs-link-color: var(--accion);
+}
+body { margin: 0; font-family: var(--fuente); color: var(--tinta); background: var(--fondo); }
+.ancho { width: min(100% - clamp(2rem, 8vw, 8rem), 1280px); margin-inline: auto; }
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: .6rem; min-height: 44px; padding: .58rem 1.1rem; font-weight: 700; font-size: .9rem; line-height: 1.3; border-radius: .5rem; }
+.btn-primary { --bs-btn-bg: var(--accion); --bs-btn-border-color: var(--accion); --bs-btn-hover-bg: #104a3c; --bs-btn-hover-border-color: #104a3c; --bs-btn-active-bg: #0c3c31; --bs-btn-active-border-color: #0c3c31; }
+.btn-outline-primary { --bs-btn-color: var(--accion); --bs-btn-border-color: var(--accion); --bs-btn-hover-bg: var(--accion); --bs-btn-hover-border-color: var(--accion); --bs-btn-active-bg: #104a3c; }
+.btn-danger { --bs-btn-bg: var(--peligro); --bs-btn-border-color: var(--peligro); }
+.btn:disabled, .btn.disabled { opacity: 1; color: #47544e; background: #e2e7e3; border-color: #b6c3ba; }
+:focus-visible, .btn:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; box-shadow: 0 0 0 3px white; }
+.enlace { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; color: var(--accion); text-underline-offset: .2em; font-size: .9rem; font-weight: 700; }
+.enlace:hover { color: #103d31; }
+h2 { font: 700 clamp(2.25rem, 3.4vw, 3rem)/1 var(--titular); letter-spacing: -.02em; }
+.pagina { padding-block: clamp(1.2rem, 3.2vw, 3rem) clamp(2.5rem, 5vw, 5rem); }
+.pagina h1 { font: 700 clamp(2.8rem, 5vw, 4.8rem)/1 var(--titular); margin-bottom: .7rem; letter-spacing: -.025em; }
+.resumen { margin-bottom: 1.7rem; color: var(--suave); font-size: 1.06rem; }
+.volver { margin-bottom: 1rem; }
+.table-responsive { border: 1px solid var(--borde); border-radius: .6rem; }
+.table { margin-bottom: 0; --bs-table-color: var(--tinta); --bs-table-bg: var(--superficie); --bs-table-striped-bg: #f2f6f2; }
+.table thead th { --bs-table-bg: #e7eee9; color: #304c40; }
+.table>:not(caption)>*>* { vertical-align: middle; padding: .8rem 1rem; }
+.alert { border-inline-start-width: 4px; }
+.alert-info { --bs-alert-color: var(--foco); --bs-alert-bg: #edf4fa; --bs-alert-border-color: var(--foco); }
+.alert-success { --bs-alert-color: var(--exito); --bs-alert-bg: #edf5ee; --bs-alert-border-color: var(--exito); }
+.alert-warning { --bs-alert-color: var(--aviso); --bs-alert-bg: #fff6df; --bs-alert-border-color: var(--aviso); }
+.alert-danger { --bs-alert-color: var(--peligro); --bs-alert-bg: #fcefed; --bs-alert-border-color: var(--peligro); }
+@media (max-width: 560px) { .ancho { width: calc(100% - 2rem); } }
+@media (prefers-reduced-motion: reduce) { *, *::after, *::before { scroll-behavior: auto !important; transition-duration: 0s !important; } }
+.panel-deportivo { margin-block: 1rem; padding: clamp(1rem, 2.5vw, 2rem); border: 1px solid var(--borde); background: var(--superficie); border-radius: .85rem; }
+.pagina h3 { font: 700 1.5rem/1.15 var(--titular); margin-block: .6rem; }
+.panel-deportivo h2 { margin-bottom: .8rem; }
+.panel-deportivo label { display: block; font-weight: 650; }
+.panel-deportivo select, .panel-deportivo input, input.cantidad { display: block; min-height: 44px; width: 100%; min-width: 0; border: 1px solid #879b91; background: white; color: var(--tinta); border-radius: .45rem; padding: .5rem .65rem; }
+input.cantidad { width: 5.2rem; }
+input.cantidad:disabled { background: #edf1ed; }
+.ficha-deportiva { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; margin-block: 1.25rem; }
+.ficha-deportiva .panel-deportivo { margin: 0; }
+.ficha-deportiva figure { margin: 0; align-self: start; border-radius: .85rem; background: white; overflow: hidden; border: 1px solid var(--borde); }
+.ficha-deportiva app-foto-referencia { aspect-ratio: 1.9; }
+.ficha-deportiva figcaption { padding: .6rem 1rem; color: var(--suave); }
+.datos-reserva { display: grid; grid-template-columns: auto 1fr; gap: .3rem 1rem; margin-block: 1rem; }
+.datos-reserva dd { margin: 0; }
+.titulo-acciones, .acciones-reserva { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.titulo-acciones { justify-content: space-between; margin-bottom: 1rem; }
+.table-responsive + .btn { margin-top: 1rem; }
+.reloj { color: var(--accion); font-size: 3rem; }
+@media (max-width: 720px) { .ficha-deportiva { grid-template-columns: 1fr; } }

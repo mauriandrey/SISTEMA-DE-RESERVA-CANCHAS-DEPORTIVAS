@@ -1,0 +1,22 @@
+<section class="ancho pagina">
+  <a routerLink="/canchas" class="enlace volver">← Volver a canchas</a>
+  @let fichaActual = ficha.estado();
+  @if (fichaActual.estado === 'listo') {
+    @let cancha = fichaActual.datos;
+    <h1>{{ cancha.nombre }}</h1>
+    <div class="ficha-deportiva"><div class="panel-deportivo">
+      <p><strong>Estado</strong> · {{ cancha.activa ? 'Activa' : 'Inactiva' }}</p>
+      @if (cancha.disciplinasCompatibles.length > 1) {
+        <label for="modalidad">Disciplina de esta cancha compartida</label>
+        <select id="modalidad" #modalidad [value]="disciplina()" (change)="disciplina.set(cancha.disciplinasCompatibles[modalidad.selectedIndex])">
+          @for (d of cancha.disciplinasCompatibles; track d) { <option [value]="d">{{ guia.nombre(d) }}</option> }
+        </select>
+      } @else if (disciplina(); as d) { <p><strong>Disciplina</strong> · {{ guia.nombre(d) }}</p> }
+      @if (cancha.superficie) { <p><strong>Superficie registrada</strong> · {{ cancha.superficie === 'NATURAL' ? 'Natural' : cancha.superficie === 'SINTETICA' ? 'Sintética' : 'Otra' }}</p> }
+      @if (cancha.activa && disciplina()) { <a class="btn btn-primary" routerLink="/disponibilidad" [queryParams]="{disciplina: disciplina(), cancha: cancha.id}">Consultar disponibilidad</a> }
+    </div>
+    @if (disciplina(); as d) { <figure><app-foto-referencia [disciplina]="guia.referencia(d)" [prioritaria]="true" /><figcaption>Imagen de referencia · {{ guia.nombre(d) }} · {{ guia.referencia(d).superficie }}</figcaption></figure> }
+    </div>
+  } @else if (fichaActual.estado === 'error') { <h1>Detalle de cancha</h1><p class="alert alert-danger" role="alert">{{ fichaActual.mensaje }}</p><button class="btn btn-outline-primary" (click)="ficha.actualizar()">Reintentar</button> }
+  @else { <p role="status">Consultando la cancha…</p> }
+</section>

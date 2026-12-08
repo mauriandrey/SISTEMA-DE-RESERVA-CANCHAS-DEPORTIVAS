@@ -1,0 +1,6 @@
+.acciones-tabla { display: inline-flex; align-items: stretch; border: 1px solid var(--borde); border-radius: .5rem; background: var(--superficie); }
+.accion-tabla { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .4rem .75rem; color: var(--accion); font-size: .875rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.accion-tabla + .accion-tabla { border-inline-start: 1px solid var(--borde); }
+.accion-tabla:hover { text-decoration: underline; }
+.accion-tabla.eliminar { color: var(--peligro); }
+.accion-tabla:focus-visible { position: relative; z-index: 1; }

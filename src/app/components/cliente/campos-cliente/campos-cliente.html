@@ -1,0 +1,9 @@
+@let c = controles();
+<div class="campos">
+  <app-campo-acceso nombre="nombres" etiqueta="Nombres" autocompletar="off" [control]="c.nombres" [error]="mensajeCampo(c.nombres)" />
+  <app-campo-acceso nombre="apellidos" etiqueta="Apellidos" autocompletar="off" [control]="c.apellidos" [error]="mensajeCampo(c.apellidos)" />
+  <app-campo-acceso nombre="cedula" etiqueta="Cédula ecuatoriana" autocompletar="off" [numerico]="true" [ayudaEnEntrada]="altaCuenta()" [ayuda]="altaCuenta() ? 'La cedula debe contener 10 dígitos' : '10 dígitos, incluidos los ceros iniciales.'" [control]="c.cedula" [error]="mensajeCampo(c.cedula)" />
+  <app-campo-acceso nombre="telefono" [etiqueta]="telefonoObligatorio() ? 'Teléfono' : 'Teléfono (opcional)'" tipo="tel"
+    autocompletar="off" [numerico]="true" [requerido]="telefonoObligatorio()" [ayudaEnEntrada]="altaCuenta()" [ayuda]="altaCuenta() ? 'Ingrese los 10 dígitos.' : 'Entre 7 y 10 dígitos.'" [control]="c.telefono" [error]="mensajeCampo(c.telefono, altaCuenta() ? 'Ingrese los 10 dígitos.' : 'Ingresa de 7 a 10 dígitos.')" />
+  <app-campo-acceso nombre="email" etiqueta="Correo electrónico" tipo="email" autocompletar="off" [control]="c.email" [error]="mensajeCampo(c.email)" />
+</div>

@@ -1,0 +1,19 @@
+<ng-template #enlaces>
+  @for (entidad of entidades; track entidad.ruta) {
+    <a [routerLink]="entidad.ruta" routerLinkActive="actual" ariaCurrentWhenActive="location">{{ entidad.nombre }}</a>
+  }
+</ng-template>
+<aside class="lateral">
+  <p class="titulo">Gestión</p>
+  <nav aria-label="Gestión administrativa"><ng-container [ngTemplateOutlet]="enlaces" /></nav>
+</aside>
+<div class="movil">
+  <button type="button" class="btn btn-outline-primary" aria-haspopup="dialog" aria-controls="panel-gestion" (click)="panel.showModal()">Menú de gestión</button>
+  <dialog #panel id="panel-gestion" aria-labelledby="titulo-gestion">
+    <div class="cabecera-panel">
+      <h2 id="titulo-gestion" class="titulo">Gestión</h2>
+      <button type="button" class="btn btn-outline-secondary" (click)="panel.close()">Cerrar</button>
+    </div>
+    <nav aria-label="Gestión administrativa" (click)="panel.close()"><ng-container [ngTemplateOutlet]="enlaces" /></nav>
+  </dialog>
+</div>

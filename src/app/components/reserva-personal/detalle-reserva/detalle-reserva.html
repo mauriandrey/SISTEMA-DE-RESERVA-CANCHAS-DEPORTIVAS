@@ -1,0 +1,23 @@
+<section class="ancho pagina">
+  <a routerLink="/mis-reservas" class="enlace volver">← Mis reservas</a><h1>Detalle de reserva</h1>
+  @if (aviso()) { <p class="alert alert-success" role="status">{{ aviso() }}</p> }
+  @if (error()) { <p class="alert alert-danger" role="alert">{{ error() }}</p> }
+  @let f = ficha.estado();
+  @switch (f.estado) {
+    @case ('cargando') { <p role="status">Consultando tu reserva…</p> }
+    @case ('error') { <p role="alert" class="alert alert-danger">{{ f.mensaje }}</p><button class="btn btn-outline-primary" (click)="ficha.actualizar()">Reintentar consulta</button> }
+    @case ('listo') {
+      @let r = f.datos.reserva;
+      <div class="ficha-deportiva"><article class="panel-deportivo"><h2>{{ f.datos.cancha }}</h2><app-estado-reserva [estado]="r.estado" />
+      <dl class="datos-reserva"><dt>Reserva</dt><dd>#{{ r.id }}</dd><dt>Disciplina</dt><dd>{{ guia.nombre(r.disciplina) }}</dd><dt>Fecha</dt><dd>{{ fechaLocal(r.fecha) }}</dd><dt>Horario</dt><dd>{{ hora(r.horaInicio) }} a {{ hora(r.horaFin) }} · {{ r.duracion }} h</dd></dl>
+      <h3>Utilería solicitada</h3>@for (u of r.utileria; track u.id) { <p>{{ f.datos.nombres.get(u.utileriaId) ?? 'Implemento ' + u.utileriaId }} · {{ u.cantidad }} unidades</p> } @empty { <p>Sin utilería.</p> }
+      </article><figure><app-foto-referencia [disciplina]="guia.referencia(r.disciplina)" /><figcaption>Imagen de referencia · {{ guia.nombre(r.disciplina) }}</figcaption></figure></div>
+      @if (cancelable(r)) {
+        @if (!confirmar()) { <button class="btn btn-outline-danger" type="button" (click)="confirmar.set(true)">Cancelar reserva</button> }
+        @else { <section class="alert alert-warning" aria-label="Confirmación de cancelación"><h3>¿Cancelar la reserva #{{ r.id }}?</h3><p>Se liberarán el horario y los implementos. La reserva seguirá en tu historial.</p>
+        <div class="acciones-reserva"><button class="btn btn-outline-primary" [disabled]="enviando()" (click)="confirmar.set(false)">Conservar reserva</button>
+        <button class="btn btn-danger" [disabled]="enviando()" (click)="cancelar(r)">{{ enviando() ? 'Cancelando…' : 'Confirmar cancelación' }}</button></div></section> }
+      } @else if (r.estado === 'CONFIRMADA') { <p>El horario ya comenzó. El plazo de cancelación terminó.</p> }
+    }
+  }
+</section>

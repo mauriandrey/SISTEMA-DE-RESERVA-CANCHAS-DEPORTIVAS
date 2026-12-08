@@ -1,0 +1,19 @@
+<div class="controles">
+  @if (opciones(); as valores) {
+    <form (submit)="$event.preventDefault(); filtrar.emit(selector.value)">
+      <label>{{ etiqueta() }}
+        <select #selector>
+          <option value="" [selected]="!texto()">Todos</option>
+          @for (valor of valores; track valor) { <option [value]="valor" [selected]="valor === texto()">{{ valor }}</option> }
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">Filtrar</button>
+    </form>
+  } @else {
+    <label>{{ etiqueta() }}<input type="search" #busqueda [value]="texto()" (input)="filtrar.emit(busqueda.value)"></label>
+  }
+  @if (paginas() > 1) {
+    <nav aria-label="Páginas de resultados"><button type="button" class="btn btn-outline-primary" [disabled]="pagina() <= 1" (click)="mover.emit(-1)">Anterior</button>
+      <span role="status">{{ pagina() }} de {{ paginas() }}</span><button type="button" class="btn btn-outline-primary" [disabled]="pagina() >= paginas()" (click)="mover.emit(1)">Siguiente</button></nav>
+  }
+</div>

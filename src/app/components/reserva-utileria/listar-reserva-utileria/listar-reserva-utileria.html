@@ -1,0 +1,18 @@
+<section class="ancho pagina">
+  @let id = ruta.snapshot.paramMap.get('id');
+  <a class="enlace volver" [routerLink]="['/admin/reservas', id]">← Volver a la reserva #{{ id }}</a>
+  <div class="titulo-acciones"><h1>Implementos de la reserva #{{ id }}</h1>
+    <a class="btn btn-primary" routerLink="crear" queryParamsHandling="preserve">Agregar implemento</a></div>
+  @if (navegacion.aviso) { <p class="alert alert-success" role="status">{{ navegacion.aviso }}</p> }
+  @let vista = consulta.estado();
+  @switch (vista.estado) {
+    @case ('cargando') { <p role="status">Consultando datos…</p> }
+    @case ('error') {
+      <p class="alert alert-danger" role="alert">{{ vista.mensaje }}</p>
+      <button type="button" class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      <app-tabla-admin etiquetaFiltro="Implemento" [base]="'/admin/reservas/' + id + '/utileria'" [columnas]="['Implemento', 'Cantidad']" [filas]="vista.datos" />
+    }
+  }
+</section>

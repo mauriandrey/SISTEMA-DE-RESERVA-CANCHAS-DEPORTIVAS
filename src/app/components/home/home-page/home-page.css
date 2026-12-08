@@ -1,0 +1,33 @@
+.inicio { padding-block: clamp(.9rem, 2.1vw, 1.8rem) clamp(2.4rem, 5vw, 5rem); }
+.portada { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(395px, 35vw, 485px); overflow: hidden; border-radius: 18px; color: #fff; background: #10392e; }
+.visual, .visual::after, .visual app-foto-referencia { position: absolute; inset: 0; }
+.visual { z-index: -1; }
+.visual app-foto-referencia { left: 23%; --encuadre: 55% 55%; }
+.visual::after { content: ''; background: linear-gradient(90deg, #10392e 0%, #10392e 23%, rgba(16,57,46,.94) 34%, rgba(16,57,46,.67) 47%, rgba(16,57,46,.12) 70%, rgba(7,29,22,.07) 100%); }
+.introduccion { padding: clamp(2rem, 4.6vw, 4rem); max-width: 44rem; }
+.campus { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.3rem; color: #e1efdf; font-weight: 650; font-size: .78rem; letter-spacing: .09em; text-transform: uppercase; }
+.pin { width: 12px; height: 12px; border: 2px solid #d6efa7; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.portada h1 { font: 700 clamp(4.6rem, 6.7vw, 6.95rem)/.83 var(--titular); letter-spacing: -.025em; margin: 0 0 1.2rem; }
+.portada em { color: #d9f2a2; font-style: normal; }
+.bajada { font-size: clamp(.95rem, 1.25vw, 1.14rem); line-height: 1.45; max-width: 24rem; color: #f2f6ef; margin: 0 0 1.35rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .65rem; }
+.acciones .btn { padding-inline: 1.1rem; }
+.accion-portada { background: #d9f2a2; color: #143b26; border-color: #d9f2a2; }
+.accion-portada:hover { background: #e6ffb3; color: #102e20; }
+.segunda-portada { color: white; border-color: #adc5b8; background: #174135; }
+.segunda-portada:hover { color: white; background: #235643; }
+.credito { position: absolute; right: 1rem; bottom: .85rem; border-radius: 5px; background: #183c30; color: white; padding: .22rem .55rem; font-size: .7rem; }
+.disciplinas { margin-top: clamp(2rem, 3.4vw, 3.6rem); }
+.encabezado { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.05rem; }
+.encabezado h2 { margin: 0; }
+@media(max-width: 760px) {
+  .introduccion { width: 100%; padding: 2rem 1.5rem; background: #10392e; }
+  .portada { display: flex; flex-direction: column; align-items: stretch; min-height: 0; }
+  .visual { position: relative; order: 2; height: clamp(140px, 32vw, 230px); }
+  .visual app-foto-referencia { left: 0; --encuadre: center 54%; }
+  .visual::after { display: none; }
+  .credito { bottom: .55rem; right: .55rem; }
+  .campus { margin-bottom: 1.1rem; }
+  .portada h1 { font-size: clamp(3.9rem, 12vw, 5rem); }
+}
+@media(max-width: 390px) { .introduccion { padding-inline: 1.1rem; } }

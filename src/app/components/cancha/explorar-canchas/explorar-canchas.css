@@ -1,0 +1,6 @@
+.resumen { max-width: 42rem; }
+.instalaciones { margin-bottom: 1.75rem; padding: 0 1rem; background: var(--superficie); border: 1px solid var(--borde); border-radius: .65rem; }
+.instalaciones[open] { padding-bottom: 1rem; }
+summary { min-height: 44px; padding: .8rem 0; color: var(--accion); font-weight: 700; cursor: pointer; }
+.instalaciones p { margin: .2rem 0 .7rem; color: var(--suave); }
+.table tbody th { font-weight: 500; }

@@ -1,0 +1,19 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/admin/clientes" queryParamsHandling="preserve">← Volver a clientes</a>
+  <h1>Eliminar cliente</h1>
+  @let lectura = consulta.estado();
+  @switch (lectura.estado) {
+    @case ('cargando') { <p role="status">Consultando datos…</p> }
+    @case ('error') {
+      <p class="alert alert-danger" role="alert">{{ lectura.mensaje }}</p>
+      <button type="button" class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let registro = lectura.datos;
+      <app-confirmar-borrado [nombre]="registro.nombres + ' ' + registro.apellidos" [volver]="['/admin/clientes', registro.id]"
+        consecuencia="Se borrarán los datos personales de este perfil. Una cuenta vinculada impide eliminarlo."
+        [bloqueado]="accion.ocupada() || accion.incierta()" (confirmar)="eliminar(registro)" />
+    }
+  }
+  @if (accion.mensaje()) { <p class="alert alert-danger mt-3" role="alert">{{ accion.mensaje() }}</p> }
+</section>

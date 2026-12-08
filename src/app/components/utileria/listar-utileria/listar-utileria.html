@@ -1,0 +1,15 @@
+<section class="ancho pagina">
+  <div class="titulo-acciones"><h1>Utilería</h1><a class="btn btn-primary" routerLink="crear" queryParamsHandling="preserve">Crear implemento</a></div>
+  @if (navegacion.aviso) { <p class="alert alert-success" role="status">{{ navegacion.aviso }}</p> }
+  @let resultado = consulta.estado();
+  @switch (resultado.estado) {
+    @case ('cargando') { <p role="status">Cargando registros…</p> }
+    @case ('error') {
+      <p role="alert" class="alert alert-danger">{{ resultado.mensaje }}</p>
+      <button class="btn btn-outline-primary" type="button" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      <app-tabla-admin etiquetaFiltro="Tipo de implemento" base="/admin/utileria" [columnas]="['Implemento','Tipo','Existencias','Estado']" [filas]="resultado.datos" />
+    }
+  }
+</section>

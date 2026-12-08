@@ -1,0 +1,8 @@
+<form class="panel-deportivo formulario-admin" #elemento [formGroup]="formulario" (ngSubmit)="guardar(elemento)" novalidate>
+  <app-campos-cliente [controles]="formulario.controls" [telefonoObligatorio]="vinculado()" />
+  @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+  <div class="acciones-reserva">
+      <button type="submit" class="btn btn-primary" [disabled]="accion.ocupada() || accion.incierta()">{{ accion.ocupada() ? 'Guardando…' : 'Guardar perfil' }}</button>
+      <a class="btn btn-outline-primary" routerLink="/admin/clientes" queryParamsHandling="preserve">Volver al listado</a>
+    </div>
+</form>

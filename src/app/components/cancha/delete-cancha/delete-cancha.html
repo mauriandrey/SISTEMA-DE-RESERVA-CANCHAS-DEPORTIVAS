@@ -1,0 +1,18 @@
+<section class="ancho pagina"><a class="enlace volver" routerLink="/admin/canchas" queryParamsHandling="preserve">← Volver a canchas</a>
+  <h1>Eliminar cancha</h1>
+  @let resultado = consulta.estado();
+  @switch (resultado.estado) {
+    @case ('cargando') { <p role="status">Cargando registros…</p> }
+    @case ('error') {
+      <p role="alert" class="alert alert-danger">{{ resultado.mensaje }}</p>
+      <button class="btn btn-outline-primary" type="button" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let registro = resultado.datos;
+      <app-confirmar-borrado [nombre]="registro.nombre" consecuencia="La cancha dejará de figurar en el catálogo. Las reservas asociadas impiden su eliminación."
+        [volver]="['/admin/canchas', registro.id]" [bloqueado]="accion.ocupada() || accion.incierta()"
+        (confirmar)="eliminar(registro)" />
+    }
+  }
+  @if (accion.mensaje()) { <p class="alert alert-danger mt-3" role="alert">{{ accion.mensaje() }}</p> }
+</section>

@@ -1,0 +1,2 @@
+.panel { max-width: 48rem; background: white; border: 1px solid var(--borde); border-radius: 1rem; padding: clamp(1.5rem, 5vw, 3.5rem); }
+.panel .resumen { max-width: 35rem; }

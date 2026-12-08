@@ -1,0 +1,24 @@
+<form #elemento class="panel-deportivo formulario-admin" [formGroup]="form" (ngSubmit)="guardar(elemento)" novalidate>
+  <div><label for="nombre">Nombre</label><input type="text" maxlength="100" id="nombre" formControlName="nombre" aria-describedby="error-nombre" [attr.aria-invalid]="campos.nombre.invalid && campos.nombre.touched">@if (mensaje(campos.nombre); as error) { <p class="error-campo" id="error-nombre">{{ error }}</p> }</div>
+  <div class="campos">
+    <div><label for="tipo">Tipo de implemento</label>
+      <select id="tipo" formControlName="tipo" aria-describedby="error-tipo" [attr.aria-invalid]="campos.tipo.invalid && campos.tipo.touched"><option [ngValue]="null">Selecciona un tipo</option>
+        @for (t of opcionesTipo; track t) { <option [ngValue]="t">{{ tipos[t] }}</option> }
+      </select>@if (mensaje(campos.tipo); as error) { <p class="error-campo" id="error-tipo">{{ error }}</p> }
+    </div>
+    <div><label for="existencias">Existencias físicas</label><input type="number" min="0" step="1" id="existencias" formControlName="existencias" aria-describedby="error-existencias" [attr.aria-invalid]="campos.existencias.invalid && campos.existencias.touched">@if (mensaje(campos.existencias, 'Ingresa un número entero entre 0 y 2147483647.'); as error) { <p class="error-campo" id="error-existencias">{{ error }}</p> }</div>
+  </div>
+  <fieldset tabindex="-1" aria-describedby="error-disciplinasCompatibles" [attr.aria-invalid]="campos.disciplinasCompatibles.invalid && campos.disciplinasCompatibles.touched"><legend>Disciplinas compatibles</legend>
+    @for (d of disciplinas; track d) { <label class="opcion"><input #casilla type="checkbox"
+      [checked]="campos.disciplinasCompatibles.value.includes(d)" (change)="elegir(d, casilla.checked)">{{ guia.nombre(d) }}</label> }
+    @if (campos.disciplinasCompatibles.invalid && campos.disciplinasCompatibles.touched) {
+      <p class="error-campo" id="error-disciplinasCompatibles">{{ campos.disciplinasCompatibles.hasError('required') ? 'Selecciona al menos una disciplina.' : mensaje(campos.disciplinasCompatibles) }}</p>
+    }
+  </fieldset>
+  <label class="opcion"><input type="checkbox" formControlName="activa">Implemento activo</label>
+  @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+  <div class="acciones-reserva">
+    <button class="btn btn-primary" type="submit" [disabled]="accion.ocupada() || accion.incierta()">{{ accion.ocupada() ? 'Guardando…' : 'Guardar' }}</button>
+    <a class="btn btn-outline-primary" routerLink="/admin/utileria" queryParamsHandling="preserve">Volver al listado</a>
+  </div>
+</form>

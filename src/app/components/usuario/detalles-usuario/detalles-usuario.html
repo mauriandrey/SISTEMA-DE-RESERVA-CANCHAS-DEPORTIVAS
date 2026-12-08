@@ -1,0 +1,37 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/admin/usuarios" queryParamsHandling="preserve">← Volver a usuarios</a>
+  @if (navegacion.aviso) { <p class="alert alert-success" role="status">{{ navegacion.aviso }}</p> }
+  @let lectura = consulta.estado();
+  @switch (lectura.estado) {
+    @case ('cargando') { <p role="status">Consultando datos…</p> }
+    @case ('error') {
+      <p class="alert alert-danger" role="alert">{{ lectura.mensaje }}</p>
+      <button type="button" class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let registro = lectura.datos;
+      <h1>{{ registro.username }}</h1>
+      <div class="ficha-deportiva">
+        <article class="panel-deportivo"><h2>Cuenta de acceso</h2>
+          <dl class="datos-reserva">
+            <dt>Nombre de usuario</dt><dd>{{ registro.username }}</dd>
+            <dt>Rol</dt><dd>{{ registro.rol }}</dd>
+            <dt>Estado</dt><dd>{{ registro.activo ? 'Activa' : 'Inactiva' }}</dd>
+            <dt>Perfil de cliente</dt><dd>
+              @if (registro.clienteId; as id) { <a [routerLink]="['/admin/clientes', id]">Ver perfil de cliente {{ id }}</a> }
+              @else { {{ registro.rol === rol.ADMIN ? 'Cuenta administrativa' : 'Pendiente de vinculación' }} }
+            </dd>
+          </dl>
+          <div class="acciones-reserva">
+            <a class="btn btn-outline-primary" [routerLink]="['/admin/usuarios', registro.id, 'editar']" queryParamsHandling="preserve">Editar cuenta</a>
+            @if (registro.rol !== rol.ADMIN) { <a class="enlace text-danger" [routerLink]="['/admin/usuarios', registro.id, 'eliminar']" queryParamsHandling="preserve">Eliminar cuenta</a> }
+          </div>
+        </article>
+        <figure class="referencia-persona">
+          <div class="tarjeta-perfil" aria-hidden="true"><span></span><i></i></div>
+          <figcaption>Ilustración de referencia · Cuenta de usuario</figcaption>
+        </figure>
+      </div>
+    }
+  }
+</section>

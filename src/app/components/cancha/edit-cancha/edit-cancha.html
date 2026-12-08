@@ -1,0 +1,15 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/admin/canchas" queryParamsHandling="preserve">← Volver a canchas</a>
+  <h1>Editar cancha</h1>
+  @let resultado = consulta.estado();
+  @switch (resultado.estado) {
+    @case ('cargando') { <p role="status">Cargando registros…</p> }
+    @case ('error') {
+      <p role="alert" class="alert alert-danger">{{ resultado.mensaje }}</p>
+      <button class="btn btn-outline-primary" type="button" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      <app-formulario-cancha [inicial]="resultado.datos" />
+    }
+  }
+</section>

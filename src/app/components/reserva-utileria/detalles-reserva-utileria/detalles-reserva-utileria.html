@@ -1,0 +1,25 @@
+<section class="ancho pagina">
+  <a class="enlace volver" [routerLink]="['/admin/reservas', ruta.snapshot.paramMap.get('id'), 'utileria']" queryParamsHandling="preserve">← Volver a implementos</a>
+  @if (navegacion.aviso) { <p class="alert alert-success" role="status">{{ navegacion.aviso }}</p> }
+  @let vista = consulta.estado();
+  @switch (vista.estado) {
+    @case ('cargando') { <p role="status">Consultando datos…</p> }
+    @case ('error') {
+      <p class="alert alert-danger" role="alert">{{ vista.mensaje }}</p>
+      <button type="button" class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let f = vista.datos;
+      <h1>{{ f.implemento.nombre }}</h1>
+      <div class="ficha-deportiva"><article class="panel-deportivo"><h2>Implemento de la reserva #{{ f.reserva.id }}</h2>
+        <dl class="datos-reserva"><dt>Cantidad</dt><dd>{{ f.detalle.cantidad }}</dd>
+          <dt>Disciplina</dt><dd>{{ guia.nombre(f.reserva.disciplina) }}</dd>
+          <dt>Creado</dt><dd>{{ f.detalle.creado | date:'dd/MM/yyyy HH:mm' }}</dd>
+          <dt>Modificado</dt><dd>{{ f.detalle.modificado | date:'dd/MM/yyyy HH:mm' }}</dd></dl>
+        <div class="acciones-reserva"><a class="btn btn-outline-primary" routerLink="editar" queryParamsHandling="preserve">Editar cantidad</a>
+          <a class="enlace text-danger" routerLink="eliminar" queryParamsHandling="preserve">Eliminar detalle</a></div>
+      </article><figure><app-foto-referencia [disciplina]="guia.referencia(f.reserva.disciplina)" [prioritaria]="true" />
+        <figcaption>Cancha de referencia · {{ guia.nombre(f.reserva.disciplina) }}</figcaption></figure></div>
+    }
+  }
+</section>

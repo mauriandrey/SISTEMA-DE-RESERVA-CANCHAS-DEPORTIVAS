@@ -1,0 +1,9 @@
+.acceso { margin-inline: auto; }
+.tarjeta { padding: clamp(1.25rem, 4vw, 2.6rem); border-radius: 1rem; border: 1px solid var(--borde); background: var(--superficie); }
+.tarjeta h1 { margin-bottom: 1.4rem; }
+form, fieldset { display: grid; gap: 1rem; }
+fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+legend { float: none; font: 700 1.55rem/1.1 var(--titular); margin-bottom: .6rem; }
+form .alert { margin: 0; }
+.pie-form { color: var(--suave); margin: 1.25rem 0 0; }
+.pie-form a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accion); font-weight: 650; text-underline-offset: .16em; }

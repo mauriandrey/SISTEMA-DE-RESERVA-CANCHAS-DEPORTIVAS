@@ -1,0 +1,19 @@
+<section class="ancho pagina">
+  @let detalle = ruta.snapshot.paramMap.has('dia');
+  <a class="enlace volver" [routerLink]="detalle ? '/horarios' : '/mi-cuenta'">← {{ detalle ? 'Horarios de atención' : 'Mi cuenta' }}</a>
+  <h1>{{ detalle ? 'Detalle del horario' : 'Horarios de atención' }}</h1>
+  <p class="resumen">Hora de Ecuador continental.</p>
+  @let lectura = consulta.estado();
+  @switch (lectura.estado) {
+    @case ('cargando') { <p role="status">Consultando horarios…</p> }
+    @case ('error') { <p role="alert" class="alert alert-danger">{{ lectura.mensaje }}</p><button class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar</button> }
+    @case ('listo') {
+      @if (detalle && lectura.datos[0]; as h) {
+        <article class="panel-deportivo"><figure><span class="reloj" aria-hidden="true">◷</span><figcaption>Ilustración de referencia del horario</figcaption></figure><h2>{{ dias[h.dia] }}</h2><p>Apertura · {{ hora(h.apertura) }}</p><p>Cierre · {{ hora(h.cierre) }}</p></article>
+      } @else if (lectura.datos.length) {
+        <div class="table-responsive"><table class="table"><thead><tr><th>Día</th><th>Apertura</th><th>Cierre</th><th>Acción</th></tr></thead>
+        <tbody>@for (h of lectura.datos; track h.dia) { <tr><th scope="row">{{ dias[h.dia] }}</th><td>{{ hora(h.apertura) }}</td><td>{{ hora(h.cierre) }}</td><td><a class="enlace" [routerLink]="['/horarios', h.dia]" [attr.aria-label]="'Ver detalle del ' + dias[h.dia]">Ver detalle</a></td></tr> }</tbody></table></div>
+      } @else { <p role="status">Todavía no hay horarios configurados.</p> }
+    }
+  }
+</section>

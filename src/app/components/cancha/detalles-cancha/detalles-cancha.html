@@ -1,0 +1,48 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/admin/canchas" queryParamsHandling="preserve">← Volver a canchas</a>
+  @if (!accion.mensaje() && (aviso() || navegacion.aviso)) { <p class="alert alert-success" role="status">{{ aviso() || navegacion.aviso }}</p> }
+  @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+  @let resultado = consulta.estado();
+  @switch (resultado.estado) {
+    @case ('cargando') { <p role="status">Cargando registros…</p> }
+    @case ('error') {
+      <p role="alert" class="alert alert-danger">{{ resultado.mensaje }}</p>
+      <button class="btn btn-outline-primary" type="button" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let registro = resultado.datos;
+      <h1>{{ registro.nombre }}</h1>
+      <div class="ficha-deportiva">
+        <article class="panel-deportivo"><h2>Detalle de cancha</h2>
+        <dl class="datos-reserva">
+          <dt>Tipo</dt><dd>{{ tipos[registro.tipo] }}</dd>
+          <dt>Superficie</dt><dd>{{ superficieTexto(registro.superficie) }}</dd>
+          <dt>Estado</dt><dd>{{ registro.activa ? 'Activa' : 'Inactiva' }}</dd>
+        </dl>
+        <p><strong>Disciplinas compatibles</strong> · @for (disc of registro.disciplinasCompatibles; track disc; let ultima = $last) { {{ guia.nombre(disc) }}{{ ultima ? '' : ' · ' }} }</p>
+        <div class="acciones-reserva">
+          <a class="btn btn-outline-primary" [routerLink]="['/admin/canchas', registro.id, 'editar']" queryParamsHandling="preserve">Editar cancha</a>
+          <a class="enlace text-danger" [routerLink]="['/admin/canchas', registro.id, 'eliminar']" queryParamsHandling="preserve">Eliminar cancha</a>
+        </div></article>
+        @if (registro.disciplinasCompatibles.length) {
+          <figure>
+            @let disciplina = registro.disciplinasCompatibles.find(esElegida) ?? registro.disciplinasCompatibles[0];
+            <app-foto-referencia [disciplina]="guia.referencia(disciplina)" [prioritaria]="true" />
+            <figcaption>Cancha de referencia · {{ guia.nombre(disciplina) }} · {{ guia.referencia(disciplina).superficie }}
+              @if (registro.disciplinasCompatibles.length > 1) {
+                <label class="d-block mt-2" for="referencia">Ver otra disciplina</label>
+                <select id="referencia" class="form-select" #seleccion [value]="disciplina" (change)="elegida.set(registro.disciplinasCompatibles[seleccion.selectedIndex])">
+                  @for (disc of registro.disciplinasCompatibles; track disc) { <option [value]="disc">{{ guia.nombre(disc) }}</option> }
+                </select>
+              }
+            </figcaption>
+          </figure>
+        }
+      </div>
+      <div class="panel-deportivo"><h2>Estado de la cancha</h2>
+        <button class="btn btn-outline-primary" type="button" [disabled]="accion.ocupada() || accion.incierta()"
+          (click)="cambiarEstado(registro)">{{ registro.activa ? 'Desactivar cancha' : 'Activar cancha' }}</button>
+      </div>
+    }
+  }
+</section>

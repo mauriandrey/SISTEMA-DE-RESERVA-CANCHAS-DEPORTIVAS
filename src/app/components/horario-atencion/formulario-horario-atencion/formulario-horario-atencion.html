@@ -1,0 +1,18 @@
+<form #elemento class="panel-deportivo formulario-admin" [formGroup]="form" (ngSubmit)="guardar(elemento)" novalidate>
+  <div><label for="dia">Día de atención</label>
+    <select id="dia" formControlName="dia" aria-describedby="error-dia" [attr.aria-invalid]="campos.dia.invalid && campos.dia.touched"><option [ngValue]="null">Selecciona un día</option>
+      @for (d of opcionesDia; track d) { <option [ngValue]="d">{{ dias[d] }}</option> }
+    </select>@if (mensaje(campos.dia); as error) { <p class="error-campo" id="error-dia">{{ error }}</p> }
+  </div>
+  <div class="campos">
+    <div><label for="apertura">Apertura</label><input type="time" step="60" id="apertura" formControlName="apertura" aria-describedby="error-apertura" [attr.aria-invalid]="campos.apertura.invalid && campos.apertura.touched">@if (mensaje(campos.apertura, 'Ingresa una hora con minutos.'); as error) { <p class="error-campo" id="error-apertura">{{ error }}</p> }</div>
+    <div><label for="cierre">Cierre</label><input type="time" step="60" id="cierre" formControlName="cierre" aria-describedby="error-cierre" [attr.aria-invalid]="campos.cierre.invalid && campos.cierre.touched">@if (mensaje(campos.cierre, 'Ingresa una hora con minutos.'); as error) { <p class="error-campo" id="error-cierre">{{ error }}</p> }</div>
+  </div>
+  @if (form.hasError('intervalo') && campos.cierre.touched) { <p class="error-campo" role="alert">El cierre debe ser posterior a la apertura.</p> }
+  <small>Hora de Ecuador continental.</small>
+  @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+  <div class="acciones-reserva">
+    <button class="btn btn-primary" type="submit" [disabled]="accion.ocupada() || accion.incierta()">{{ accion.ocupada() ? 'Guardando…' : 'Guardar' }}</button>
+    <a class="btn btn-outline-primary" routerLink="/admin/horarios" queryParamsHandling="preserve">Volver al listado</a>
+  </div>
+</form>

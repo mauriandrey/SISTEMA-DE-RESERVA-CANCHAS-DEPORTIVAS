@@ -1,0 +1,89 @@
+<form #elemento class="panel-deportivo formulario-admin" [formGroup]="form" (ngSubmit)="guardar(elemento)" novalidate>
+  @if (!clientes.length) { <p role="status">Se necesita una cuenta CLIENTE activa. <a routerLink="/admin/usuarios">Ver cuentas</a></p> }
+  @if (!canchas.length) { <p role="status">Se necesita una cancha activa. <a routerLink="/admin/canchas">Ver canchas</a></p> }
+  <div><label for="responsable">Cuenta responsable</label>
+    <select id="responsable" formControlName="responsableId" [attr.aria-invalid]="c.responsableId.touched && c.responsableId.invalid" [attr.aria-describedby]="c.responsableId.touched && c.responsableId.invalid ? 'error-responsableId' : null">
+      <option [ngValue]="null">Selecciona una cuenta CLIENTE activa</option>
+      @for (u of clientes; track u.id) { <option [ngValue]="u.id">{{ u.username }}</option> }
+    </select>
+    @if (mensaje(c.responsableId); as m) { <small id="error-responsableId" class="error-campo">{{ m }}</small> }
+  </div>
+  <div class="campos">
+    <div><label for="cancha">Cancha</label><select id="cancha" formControlName="canchaId" [attr.aria-invalid]="c.canchaId.touched && c.canchaId.invalid" [attr.aria-describedby]="c.canchaId.touched && c.canchaId.invalid ? 'error-canchaId' : null" (change)="cambiarCancha()">
+      <option [ngValue]="null">Selecciona una cancha activa</option>
+      @for (cancha of canchas; track cancha.id) { <option [ngValue]="cancha.id">{{ cancha.nombre }}</option> }
+    </select>@if (mensaje(c.canchaId); as m) { <small id="error-canchaId" class="error-campo">{{ m }}</small> }</div>
+    <div><label for="disciplina">Disciplina</label><select id="disciplina" formControlName="disciplina" [attr.aria-invalid]="c.disciplina.touched && c.disciplina.invalid" [attr.aria-describedby]="c.disciplina.touched && c.disciplina.invalid ? 'error-disciplina' : null" (change)="opcion.reset()">
+      <option [ngValue]="null">Selecciona la disciplina</option>
+      @for (d of disciplinas; track d) { <option [ngValue]="d">{{ guia.nombre(d) }}</option> }
+    </select>@if (mensaje(c.disciplina); as m) { <small id="error-disciplina" class="error-campo">{{ m }}</small> }</div>
+  </div>
+  <fieldset><legend>Horario de la reserva</legend>
+    <div class="campos">
+      <div><label for="fecha">Fecha</label><input id="fecha" type="date" [attr.min]="datos().reserva ? null : hoy" formControlName="fecha" [attr.aria-invalid]="c.fecha.touched && c.fecha.invalid" [attr.aria-describedby]="c.fecha.touched && c.fecha.invalid ? 'error-fecha' : null">
+        @if (mensaje(c.fecha); as m) { <small id="error-fecha" class="error-campo">{{ m }}</small> }</div>
+      <div><label for="duracion">Duración</label><select id="duracion" formControlName="duracion">
+        <option [ngValue]="1">1 hora</option><option [ngValue]="2">2 horas</option></select></div>
+      @if (datos().reserva) {
+        <div><label for="hora">Hora de inicio</label><input id="hora" type="time" step="3600" formControlName="horaInicio" [attr.aria-invalid]="c.horaInicio.touched && c.horaInicio.invalid" [attr.aria-describedby]="c.horaInicio.touched && c.horaInicio.invalid ? 'error-horaInicio' : null">
+        @if (mensaje(c.horaInicio, 'Selecciona una hora exacta, con minutos 00.'); as m) { <small id="error-horaInicio" class="error-campo">{{ m }}</small> }</div>
+      } @else {
+        @let consulta = horarios.estado();
+        <div><label for="hora">Hora de inicio</label>
+          <select id="hora" formControlName="horaInicio" aria-describedby="ayuda-horarios">
+            <option value="">Selecciona un intervalo</option>
+            @if (consulta.estado === 'listo') {
+              @for (bloque of consulta.datos; track bloque.inicio) {
+                <option [value]="bloque.inicio">{{ bloque.inicio }} – {{ bloque.fin }}</option>
+              }
+            }
+          </select>
+          <small id="ayuda-horarios" role="status">
+            @switch (consulta.estado) {
+              @case ('cargando') { Consultando intervalos disponibles… }
+              @case ('error') { {{ consulta.mensaje }} }
+              @case ('listo') {
+                @if (c.fecha.value && c.fecha.value < hoy) { Selecciona hoy o una fecha posterior. }
+                @else if (!consulta.datos) { Selecciona la cancha, la disciplina y la fecha. }
+                @else if (!consulta.datos.length) { No hay intervalos disponibles para esta cancha y duración. }
+              }
+            }
+          </small>
+          @if (consulta.estado === 'error' || (consulta.estado === 'listo' && consulta.datos !== null)) {
+            <button type="button" class="btn btn-outline-secondary mt-2" (click)="horarios.actualizar()">Actualizar horarios</button>
+          }
+        </div>
+      }
+    </div><small>Hora de Ecuador continental.</small>
+    @if (form.hasError('pasado') && c.fecha.touched && c.horaInicio.touched) { <p class="error-campo" role="alert">El inicio de la reserva debe ser actual o futuro.</p> }
+  </fieldset>
+  @if (datos().reserva?.estado === estado.CANCELADA) {
+    <div><label for="estado">Estado de la reserva</label><select id="estado" formControlName="estado">
+      <option [ngValue]="estado.CANCELADA">Mantener cancelada</option><option [ngValue]="estado.CONFIRMADA">Reactivar y confirmar</option>
+    </select></div>
+  }
+  <fieldset><legend>Implementos de la reserva</legend>
+    @if (datos().reserva) { <p>Al guardar, la reserva quedará con los implementos de esta lista.</p> }
+    @for (linea of lineas.controls; track linea; let i = $index) {
+      @let id = linea.controls.utileriaId.value;
+      <div class="mb-3">
+        <label [for]="'unidades-' + id">Cantidad de {{ nombre(id) }}</label>
+        <div class="acciones-reserva"><input class="cantidad" [id]="'unidades-' + id" type="number" min="1" step="1" [formControl]="linea.controls.cantidad" [attr.aria-invalid]="linea.controls.cantidad.touched && linea.controls.cantidad.invalid">
+          <button type="button" class="btn btn-outline-secondary" [attr.aria-label]="'Quitar ' + nombre(id)" (click)="lineas.removeAt(i)">Quitar</button>
+        </div>
+        @if (mensaje(linea.controls.cantidad, 'Ingresa una cantidad entera positiva.'); as m) { <small class="error-campo">{{ m }}</small> }
+        @if (!compatible(id)) { <p class="error-campo" tabindex="-1" data-incompatible>Este implemento está inactivo o es incompatible con la disciplina. Retíralo o revisa la cancha.</p> }
+      </div>
+    } @empty { <p>Sin implementos seleccionados.</p> }
+    @if (opciones().length) {
+      <label for="opcion">Implemento disponible para agregar</label>
+      <select id="opcion" [formControl]="opcion"><option [ngValue]="null">Selecciona un implemento</option>
+        @for (u of opciones(); track u.id) { <option [ngValue]="u.id">{{ u.nombre }}</option> }
+      </select><button type="button" class="btn btn-outline-primary mt-2" [disabled]="opcion.value === null" (click)="agregar()">Agregar a la lista</button>
+      @if (opcion.value !== null) { <small class="d-block">Agrega el implemento a la lista o borra la selección antes de guardar.</small> }
+    }
+  </fieldset>
+  @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+  <div class="acciones-reserva"><button type="submit" class="btn btn-primary" [disabled]="accion.ocupada() || accion.incierta() || opcion.value !== null || (!datos().reserva && !intervaloSeleccionado)">Guardar reserva</button>
+    <a class="btn btn-outline-primary" routerLink="/admin/reservas" queryParamsHandling="preserve">Volver al listado</a></div>
+</form>

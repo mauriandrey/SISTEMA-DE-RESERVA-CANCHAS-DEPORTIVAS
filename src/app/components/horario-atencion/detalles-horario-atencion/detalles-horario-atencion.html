@@ -1,0 +1,29 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/admin/horarios" queryParamsHandling="preserve">← Volver a horarios de atención</a>
+  @if (navegacion.aviso) { <p class="alert alert-success" role="status">{{ navegacion.aviso }}</p> }
+  @let resultado = consulta.estado();
+  @switch (resultado.estado) {
+    @case ('cargando') { <p role="status">Cargando registros…</p> }
+    @case ('error') {
+      <p role="alert" class="alert alert-danger">{{ resultado.mensaje }}</p>
+      <button class="btn btn-outline-primary" type="button" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let registro = resultado.datos;
+      <h1>{{ dias[registro.dia] }}</h1>
+      <div class="ficha-deportiva">
+        <article class="panel-deportivo"><h2>Detalle de horario</h2>
+        <dl class="datos-reserva">
+          <dt>Apertura</dt><dd>{{ hora(registro.apertura) }}</dd>
+          <dt>Cierre</dt><dd>{{ hora(registro.cierre) }}</dd>
+        </dl><p>Hora de Ecuador continental.</p>
+        <div class="acciones-reserva">
+          <a class="btn btn-outline-primary" [routerLink]="['/admin/horarios', registro.dia, 'editar']" queryParamsHandling="preserve">Editar horario</a>
+          <a class="enlace text-danger" [routerLink]="['/admin/horarios', registro.dia, 'eliminar']" queryParamsHandling="preserve">Eliminar horario</a>
+        </div></article>
+        <figure class="p-3"><span class="reloj" aria-hidden="true">◷</span><figcaption>Ilustración del horario semanal · {{ dias[registro.dia] }}</figcaption></figure>
+      </div>
+
+    }
+  }
+</section>

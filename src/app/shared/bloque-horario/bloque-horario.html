@@ -1,0 +1,3 @@
+<sc-bloque-horario [attr.inicio]="bloque().inicio" [attr.fin]="bloque().fin"
+  [attr.seleccionado]="activo() ? '' : null" [attr.deshabilitado]="elegible() ? null : ''"
+  (horario-seleccionado)="elegido.emit(bloque())" />

@@ -1,0 +1,24 @@
+<section class="ancho pagina">
+  @let detalle = ruta.snapshot.paramMap.has('id');
+  <a class="enlace volver" [routerLink]="detalle ? '/utileria' : '/mi-cuenta'">← {{ detalle ? 'Catálogo de utilería' : 'Mi cuenta' }}</a>
+  <h1>{{ detalle ? 'Detalle del implemento' : 'Catálogo de utilería' }}</h1>
+  @let lectura = consulta.estado();
+  @switch (lectura.estado) {
+    @case ('cargando') { <p role="status">Consultando implementos…</p> }
+    @case ('error') { <p role="alert" class="alert alert-danger">{{ lectura.mensaje }}</p><button class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar</button> }
+    @case ('listo') {
+      @if (detalle && lectura.datos[0]; as u) {
+        <div class="ficha-deportiva"><article class="panel-deportivo"><h2>{{ u.nombre }}</h2>
+          <p>Estado · {{ u.activa ? 'Activo' : 'Inactivo' }}</p><p>Existencias físicas · {{ u.existencias }}</p>
+          <h3>Disciplinas compatibles</h3><ul>@for (d of u.disciplinasCompatibles; track d) { <li>{{ guia.nombre(d) }}</li> }</ul>
+          <a class="enlace" routerLink="/disponibilidad" [queryParams]="{disciplina: u.disciplinasCompatibles[0]}">Consultar un intervalo →</a>
+        </article>
+        @if (u.disciplinasCompatibles[0]; as d) { <figure><app-foto-referencia [disciplina]="guia.referencia(d)" /><figcaption>Cancha de referencia · {{ guia.nombre(d) }}</figcaption></figure> }</div>
+      } @else if (lectura.datos.length) {
+        <p class="resumen">Selecciona un bloque de cancha para consultar cuántas unidades puedes reservar en ese intervalo.</p>
+        <div class="table-responsive"><table class="table"><thead><tr><th>Implemento</th><th>Existencias físicas</th><th>Acción</th></tr></thead>
+        <tbody>@for (u of lectura.datos; track u.id) { <tr><th scope="row">{{ u.nombre }}</th><td>{{ u.existencias }}</td><td><a class="enlace" [routerLink]="['/utileria',u.id]" [attr.aria-label]="'Ver detalle de ' + u.nombre">Ver detalle</a></td></tr> }</tbody></table></div>
+      } @else { <p role="status">Todavía no hay implementos registrados.</p> }
+    }
+  }
+</section>

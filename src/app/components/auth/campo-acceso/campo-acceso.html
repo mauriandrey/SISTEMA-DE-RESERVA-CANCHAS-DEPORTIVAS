@@ -1,0 +1,15 @@
+<label [for]="nombre()">{{ etiqueta() }}</label>
+<div class="entrada">
+  <input [id]="nombre()" [name]="nombre()" [formControl]="control()" [required]="requerido()"
+         [type]="tipo() === 'password' && visible() ? 'text' : tipo()"
+         [attr.placeholder]="ayudaEnEntrada() ? ayuda() : null"
+         [attr.autocomplete]="autocompletar()" [attr.inputmode]="numerico() ? 'numeric' : null"
+         [attr.aria-invalid]="error() ? 'true' : null"
+         [attr.aria-describedby]="error() ? nombre() + '-error' : ayuda() ? nombre() + '-ayuda' : null">
+  @if (tipo() === 'password') {
+    <button type="button" [attr.aria-label]="visible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            (click)="visible.set(!visible())">{{ visible() ? 'Ocultar' : 'Mostrar' }}</button>
+  }
+</div>
+@if (error()) { <small class="error" [id]="nombre() + '-error'">{{ error() }}</small> }
+@else if (ayuda()) { <small [id]="nombre() + '-ayuda'" [class.visually-hidden]="ayudaEnEntrada()">{{ ayuda() }}</small> }

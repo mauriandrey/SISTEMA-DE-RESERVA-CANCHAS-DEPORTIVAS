@@ -1,0 +1,35 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/"><span aria-hidden="true">←</span> Inicio</a>
+  <h1>Explorar canchas</h1>
+  <p class="resumen">Consulta las instalaciones del campus o elige una disciplina para conocer su superficie.</p>
+  <details #panel class="instalaciones" (toggle)="alAlternar(panel.open)">
+    <summary>Ver canchas registradas</summary>
+    @let listado = catalogo();
+    @switch (listado.estado) {
+      @case ('cargando') { <p role="status">Consultando canchas…</p> }
+      @case ('error') {
+        <div class="alert alert-danger" role="alert">{{ listado.mensaje }}</div>
+        <button type="button" class="btn btn-outline-primary" (click)="consultar()">Volver a intentar</button>
+      }
+      @case ('listo') {
+        @if (listado.canchas.length) {
+          <p role="status">{{ listado.canchas.length }} {{ listado.canchas.length === 1 ? 'cancha registrada' : 'canchas registradas' }}</p>
+          <app-controles-tabla etiqueta="Buscar cancha o disciplina" [texto]="tabla.filtro()" [pagina]="tabla.pagina()" [paginas]="tabla.paginas()" (filtrar)="tabla.buscar($event)" (mover)="tabla.mover($event)" />
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <caption class="visually-hidden">Instalaciones registradas en el campus</caption>
+              <thead><tr><th scope="col">Cancha</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+              <tbody>
+                @for (cancha of tabla.visibles(); track cancha.id) {
+                  <tr><th scope="row">{{ cancha.nombre }}</th><td>{{ cancha.activa ? 'Activa' : 'Inactiva' }}</td><td><a class="enlace" [routerLink]="['/canchas', cancha.id]" [attr.aria-label]="'Ver detalle de ' + cancha.nombre">Ver detalle</a></td></tr>
+                } @empty { <tr><td colspan="3">Ninguna cancha coincide con la búsqueda.</td></tr> }
+              </tbody>
+            </table>
+          </div>
+        } @else { <p role="status">Todavía no hay canchas registradas.</p> }
+      }
+    }
+  </details>
+  <h2 class="visually-hidden">Disciplinas</h2>
+  <app-lista-disciplinas [disciplinas]="disciplinas" />
+</section>

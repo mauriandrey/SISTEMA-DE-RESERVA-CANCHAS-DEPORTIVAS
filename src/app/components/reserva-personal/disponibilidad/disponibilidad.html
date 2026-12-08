@@ -1,0 +1,37 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/canchas">← Ver canchas</a>
+  <h1>Consultar disponibilidad</h1><p class="resumen">Elige fecha, disciplina y duración. Los horarios corresponden a Ecuador continental.</p>
+  <form class="filtros panel-deportivo" [formGroup]="form" (ngSubmit)="buscar()" novalidate>
+    <div><label for="f-fecha">Fecha</label><input id="f-fecha" type="date" formControlName="fecha" [min]="hoy" required></div>
+    <div><label for="f-disciplina">Disciplina</label><select id="f-disciplina" formControlName="disciplina">@for (d of disciplinas; track d) { <option [ngValue]="d">{{ guia.nombre(d) }}</option> }</select></div>
+    <div><label for="f-duracion">Duración</label><select id="f-duracion" formControlName="duracion"><option [ngValue]="1">1 hora</option><option [ngValue]="2">2 horas</option></select></div>
+    <button class="btn btn-primary" [disabled]="buscando()">Buscar horarios</button>
+  </form>
+  @if (canchaPreferida()) { <button class="btn btn-outline-primary" (click)="canchaPreferida.set(0); buscar()">Consultar todas las canchas de esta disciplina</button> }
+  @if (buscando()) { <p role="status">Buscando horarios…</p> }
+  @if (error()) { <p role="alert" class="alert alert-danger">{{ error() }}</p> }
+  @if (resultado(); as r) {
+    <h2>Horarios del {{ fechaLocal(r.fecha) }}</h2>
+    @for (grupo of r.canchas; track grupo.cancha.id) {
+      <section class="panel-deportivo"><h3>{{ grupo.cancha.nombre }}</h3><div class="bloques">
+        @for (b of grupo.horarios; track b.inicio) {
+          <app-bloque-horario [bloque]="b" [activo]="eleccion()?.cancha?.id === grupo.cancha.id && eleccion()?.bloque?.inicio === b.inicio" (elegido)="elegir(grupo.cancha, $event)" />
+        }
+      </div>
+      @if (eleccion(); as s) { @if (s.cancha.id === grupo.cancha.id) {
+        <div class="continuar"><span role="status">{{ hora(s.bloque.inicio) }} a {{ hora(s.bloque.fin) }} · {{ s.cancha.nombre }}</span>
+          @if (!sesion.esAdmin()) { <button type="button" class="btn btn-primary" (click)="continuar()">{{ sesion.actual() ? 'Continuar reserva' : 'Iniciar sesión para reservar' }}</button> }
+        </div>
+        @if (sesion.esAdmin()) {
+          @let inv = inventario.estado();
+          @if (inv.estado === 'listo' && inv.datos) { <h3>Utilería del intervalo</h3>
+            @for (f of inv.datos.implementos; track f.implemento.id) { <p>{{ f.implemento.nombre }} · {{ f.disponibles }} disponibles</p> } @empty { <p>Sin implementos compatibles.</p> }
+          } @else if (inv.estado === 'error') { <p role="alert" class="alert alert-danger">{{ inv.mensaje }}</p><button class="btn btn-outline-primary" (click)="inventario.actualizar()">Reintentar consulta</button> }
+          @else { <p role="status">Consultando utilería…</p> }
+        }
+      } }
+      </section>
+    } @empty { <p class="alert alert-info" role="status">No hay bloques disponibles para esta búsqueda.</p> }
+    @if (sesion.esAdmin()) { <p>La reserva personal está habilitada para cuentas de cliente.</p> }
+  }
+</section>

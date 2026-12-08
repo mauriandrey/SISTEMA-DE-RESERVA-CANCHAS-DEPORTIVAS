@@ -1,0 +1,7 @@
+<div class="alert alert-warning">
+  <p class="mb-1"><strong>¿Eliminar «{{ nombre() }}»?</strong></p><p class="mb-0">{{ consecuencia() }}</p>
+</div>
+<div class="acciones-reserva">
+  <a class="btn btn-outline-primary" [routerLink]="volver()" queryParamsHandling="preserve">Conservar registro</a>
+  <button type="button" class="btn btn-danger" [disabled]="bloqueado()" (click)="confirmar.emit()">Confirmar eliminación</button>
+</div>

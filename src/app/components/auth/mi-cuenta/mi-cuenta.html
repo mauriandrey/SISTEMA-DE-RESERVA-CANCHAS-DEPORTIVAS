@@ -1,0 +1,14 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/">← Inicio</a>
+  @if (sesion.actual(); as cuenta) {
+    <article class="ficha">
+      <h1>Mi cuenta</h1>
+      <dl>
+        <dt>Nombre de usuario</dt><dd>{{ cuenta.username }}</dd>
+        <dt>Rol</dt><dd>{{ sesion.esAdmin() ? 'Administrador' : 'Cliente' }}</dd>
+      </dl>
+      <a class="btn btn-primary" [routerLink]="sesion.destino()">{{ sesion.esAdmin() ? 'Gestionar reservas' : 'Mis reservas' }} →</a>
+      <nav aria-label="Información deportiva"><a class="enlace" routerLink="/horarios">Horarios de atención</a> · <a class="enlace" routerLink="/utileria">Catálogo de utilería</a></nav>
+    </article>
+  }
+</section>

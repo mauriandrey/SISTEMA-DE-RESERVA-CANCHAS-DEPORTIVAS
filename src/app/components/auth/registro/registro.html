@@ -1,0 +1,25 @@
+<section class="ancho pagina acceso">
+  <a class="enlace volver" routerLink="/"><span aria-hidden="true">←</span> Inicio</a>
+  <article class="tarjeta">
+    <h1>Crear una cuenta</h1>
+    <form #elemento [formGroup]="formulario" (ngSubmit)="registrar(elemento)" novalidate>
+      <fieldset>
+        <legend>Datos del cliente</legend>
+        <app-campo-acceso nombre="nombres" etiqueta="Nombres" autocompletar="given-name" [control]="c.nombres" [error]="mensajeCampo(c.nombres)" />
+        <app-campo-acceso nombre="apellidos" etiqueta="Apellidos" autocompletar="family-name" [control]="c.apellidos" [error]="mensajeCampo(c.apellidos)" />
+        <app-campo-acceso nombre="cedula" etiqueta="Cédula ecuatoriana" autocompletar="off" [numerico]="true" [ayudaEnEntrada]="true" ayuda="La cedula debe contener 10 dígitos" [control]="c.cedula" [error]="mensajeCampo(c.cedula)" />
+        <app-campo-acceso nombre="telefono" etiqueta="Teléfono" tipo="tel" autocompletar="tel-national" [numerico]="true" [ayudaEnEntrada]="true" ayuda="Ingrese los 10 dígitos." [control]="c.telefono" [error]="mensajeCampo(c.telefono, 'Ingrese los 10 dígitos.')" />
+        <app-campo-acceso class="fila" nombre="email" etiqueta="Correo electrónico" tipo="email" autocompletar="email" [control]="c.email" [error]="mensajeCampo(c.email)" />
+      </fieldset>
+      <fieldset>
+        <legend>Datos de acceso</legend>
+        <app-campo-acceso class="fila" nombre="username" etiqueta="Nombre de usuario" autocompletar="username" ayuda="De 3 a 50 letras sin tildes, números, puntos, guiones o guiones bajos." [control]="c.username" [error]="mensajeCampo(c.username, 'Usa de 3 a 50 letras sin tildes, números, puntos, guiones o guiones bajos.')" />
+        <app-campo-acceso nombre="password" etiqueta="Contraseña" tipo="password" autocompletar="new-password" [ayudaEnEntrada]="true" ayuda="Al menos 12 caracteres" [control]="c.password" [error]="mensajeCampo(c.password)" />
+        <app-campo-acceso nombre="confirmacion" etiqueta="Confirmar contraseña" tipo="password" autocompletar="new-password" [control]="c.confirmacion" [error]="mensajeCampo(c.confirmacion) || (c.confirmacion.touched && formulario.hasError('diferentes') ? 'Las contraseñas no coinciden.' : '')" />
+      </fieldset>
+      @if (error()) { <p class="alert alert-danger" role="alert">{{ error() }}</p> }
+      <button type="submit" class="btn btn-primary" [disabled]="enviando()">{{ enviando() ? 'Creando cuenta…' : 'Crear cuenta' }}</button>
+    </form>
+    <p class="pie-form">¿Ya tienes cuenta? <a routerLink="/login" [queryParams]="{ volver: volver }">Iniciar sesión</a></p>
+  </article>
+</section>

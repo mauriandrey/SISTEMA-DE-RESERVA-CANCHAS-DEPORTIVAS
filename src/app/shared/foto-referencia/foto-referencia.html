@@ -1,0 +1,7 @@
+@if (imagenFallida() === disciplina().imagen) {
+  <span class="ausente">Imagen de {{ disciplina().nombre }} no disponible</span>
+} @else {
+  <img [src]="disciplina().imagen" [alt]="disciplina().descripcionImagen"
+       width="1536" height="1024" [attr.loading]="prioritaria() ? 'eager' : 'lazy'"
+       [attr.fetchpriority]="prioritaria() ? 'high' : 'auto'" (error)="imagenFallida.set(disciplina().imagen)">
+}

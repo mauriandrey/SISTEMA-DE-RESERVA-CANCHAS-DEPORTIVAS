@@ -1,0 +1,38 @@
+<a class="salto" href="#contenido" (click)="$event.preventDefault(); contenido.focus()">Saltar al contenido</a>
+<header class="barra" (keydown.escape)="cerrarMenu()">
+  <div class="ancho cabecera">
+    <a routerLink="/" class="marca" aria-label="Kancha, inicio" (click)="cerrarMenu()">
+      <img src="canchas.svg" width="40" height="40" alt="">
+      <span>Kancha</span>
+    </a>
+    <button #botonMenu class="alternar" type="button" aria-controls="menu-principal"
+            [attr.aria-expanded]="menuAbierto()" (click)="menuAbierto.set(!menuAbierto())">
+      <span aria-hidden="true">{{ menuAbierto() ? '×' : '☰' }}</span> Menú
+    </button>
+    <nav id="menu-principal" class="menu" [class.abierto]="menuAbierto()" aria-label="Principal"
+         (click)="cerrarMenu()">
+      <div class="secciones">
+        <a routerLink="/" routerLinkActive="actual" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">Inicio</a>
+        <a routerLink="/canchas" routerLinkActive="actual" ariaCurrentWhenActive="location">{{ sesion.esAdmin() ? 'Catálogo de canchas' : 'Canchas' }}</a>
+        <a routerLink="/disponibilidad" routerLinkActive="actual" ariaCurrentWhenActive="page">Disponibilidad</a>
+      </div>
+      <div class="cuenta">
+        @if (sesion.actual()) {
+          @if (!sesion.esAdmin()) {
+            <a routerLink="/mis-reservas" routerLinkActive="actual" ariaCurrentWhenActive="page">Mis reservas</a>
+          }
+          <a routerLink="/mi-cuenta" routerLinkActive="actual" ariaCurrentWhenActive="page">Mi cuenta</a>
+          <button class="btn btn-outline-primary" type="button" (click)="salir()">Cerrar sesión</button>
+        } @else {
+          <a routerLink="/login" routerLinkActive="actual" ariaCurrentWhenActive="page">Iniciar sesión</a>
+          <a routerLink="/registro" class="btn btn-primary" routerLinkActive="actual" ariaCurrentWhenActive="page">Registrarse</a>
+        }
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="cuerpo" [class.con-panel]="sesion.esAdmin()">
+  @if (sesion.esAdmin()) { <app-panel-admin /> }
+  <main #contenido id="contenido" tabindex="-1"><router-outlet /></main>
+</div>
+<footer><div class="ancho pie"><span>Kancha</span><span>Sistema de Reserva de Canchas Deportivas</span></div></footer>

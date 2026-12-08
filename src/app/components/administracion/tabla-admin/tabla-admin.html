@@ -1,0 +1,25 @@
+<app-controles-tabla [etiqueta]="etiquetaFiltro()" [opciones]="opciones()" [texto]="tabla.filtro()" [pagina]="tabla.pagina()"
+  [paginas]="tabla.paginas()" (filtrar)="filtrar($event)" (mover)="mover($event)" />
+@if (tabla.visibles().length) {
+  <div class="table-responsive" tabindex="0" role="region" aria-label="Tabla de registros">
+    <table class="table table-striped"><thead><tr>
+      @for (titulo of columnas(); track titulo) { <th scope="col">{{ titulo }}</th> }
+      <th scope="col">Acciones</th>
+    </tr></thead><tbody>
+      @for (fila of tabla.visibles(); track fila.clave) {
+        <tr><th scope="row">{{ fila.nombre }}</th>
+          @for (valor of fila.datos; track $index) { <td>{{ valor }}</td> }
+          <td><div class="acciones-tabla">
+            @for (accion of [['Ver detalle', ''], ['Editar', 'editar'], ['Eliminar', 'eliminar']]; track accion[0]) {
+              @if (accion[1] !== 'eliminar' || !fila.protegerBorrado) {
+                <a class="accion-tabla" [class.eliminar]="accion[1] === 'eliminar'" queryParamsHandling="preserve"
+                [routerLink]="accion[1] ? [base(), fila.clave, accion[1]] : [base(), fila.clave]"
+                [attr.aria-label]="accion[0] + ' · ' + fila.nombre">{{ accion[0] }}</a>
+              }
+            }
+          </div></td>
+        </tr>
+      }
+    </tbody></table>
+  </div>
+} @else { <p role="status">{{ filas().length ? 'Ningún registro coincide con el filtro.' : 'Todavía no hay registros.' }}</p> }

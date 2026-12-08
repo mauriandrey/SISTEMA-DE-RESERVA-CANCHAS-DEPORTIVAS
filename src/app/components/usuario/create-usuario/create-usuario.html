@@ -1,0 +1,23 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/admin/usuarios" queryParamsHandling="preserve">← Volver a usuarios</a>
+  <h1>Crear cuenta</h1>
+  <p class="resumen">Se crearán una cuenta CLIENTE activa y su perfil personal.</p>
+  <form #elemento class="panel-deportivo formulario-admin" [formGroup]="formulario" (ngSubmit)="guardar(elemento)" novalidate>
+    <fieldset><legend>Perfil del cliente</legend>
+      <app-campos-cliente [controles]="c" [telefonoObligatorio]="true" [altaCuenta]="true" />
+    </fieldset>
+    <fieldset class="d-grid gap-3"><legend>Credenciales de acceso</legend>
+      <app-campo-acceso nombre="username" etiqueta="Nombre de usuario" autocompletar="off" ayuda="De 3 a 50 letras sin tildes, números, puntos, guiones o guiones bajos." [control]="c.username" [error]="mensajeCampo(c.username, 'Usa entre 3 y 50 letras sin tildes, números, puntos, guiones o guiones bajos.')" />
+      <div class="campos">
+        <app-campo-acceso nombre="password" etiqueta="Contraseña" tipo="password" autocompletar="new-password" [ayudaEnEntrada]="true" ayuda="Al menos 12 caracteres" [control]="c.password" [error]="mensajeCampo(c.password)" />
+        <app-campo-acceso nombre="confirmacion" etiqueta="Confirmar contraseña" tipo="password" autocompletar="new-password"
+          [control]="c.confirmacion" [error]="mensajeCampo(c.confirmacion) || (c.confirmacion.touched && formulario.hasError('diferentes') ? 'Las contraseñas no coinciden.' : '')" />
+      </div>
+    </fieldset>
+    @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+    <div class="acciones-reserva">
+      <button type="submit" class="btn btn-primary" [disabled]="accion.ocupada() || accion.incierta()">{{ accion.ocupada() ? 'Guardando…' : 'Crear cuenta' }}</button>
+      <a class="btn btn-outline-primary" routerLink="/admin/usuarios" queryParamsHandling="preserve">Volver al listado</a>
+    </div>
+  </form>
+</section>

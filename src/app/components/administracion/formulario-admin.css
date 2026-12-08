@@ -1,0 +1,9 @@
+.formulario-admin { max-width: 44rem; display: grid; gap: 1.2rem; }
+.campos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.formulario-admin label, .formulario-admin legend { font-size: 1rem; font-weight: 650; }
+.formulario-admin legend { float: none; width: auto; margin-bottom: .75rem; }
+.formulario-admin fieldset { min-width: 0; }
+.formulario-admin .opcion { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; margin-right: 1rem; }
+.formulario-admin input[type=checkbox] { width: 1.2rem; min-height: auto; height: 1.2rem; accent-color: var(--accion); }
+.error-campo { color: var(--peligro); margin: .25rem 0 0; }
+.formulario-admin [aria-invalid=true] { border-color: var(--peligro); }

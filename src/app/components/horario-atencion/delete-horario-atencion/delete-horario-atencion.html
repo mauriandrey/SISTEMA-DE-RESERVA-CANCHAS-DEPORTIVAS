@@ -1,0 +1,18 @@
+<section class="ancho pagina"><a class="enlace volver" routerLink="/admin/horarios" queryParamsHandling="preserve">← Volver a horarios de atención</a>
+  <h1>Eliminar horario</h1>
+  @let resultado = consulta.estado();
+  @switch (resultado.estado) {
+    @case ('cargando') { <p role="status">Cargando registros…</p> }
+    @case ('error') {
+      <p role="alert" class="alert alert-danger">{{ resultado.mensaje }}</p>
+      <button class="btn btn-outline-primary" type="button" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let registro = resultado.datos;
+      <app-confirmar-borrado [nombre]="dias[registro.dia]" consecuencia="Se retirará la atención de ese día de la semana. Las reservas pendientes pueden impedir la eliminación."
+        [volver]="['/admin/horarios', registro.dia]" [bloqueado]="accion.ocupada() || accion.incierta()"
+        (confirmar)="eliminar(registro)" />
+    }
+  }
+  @if (accion.mensaje()) { <p class="alert alert-danger mt-3" role="alert">{{ accion.mensaje() }}</p> }
+</section>

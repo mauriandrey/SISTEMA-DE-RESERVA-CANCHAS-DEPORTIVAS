@@ -1,0 +1,13 @@
+<ul class="galeria">
+  @for (disciplina of disciplinas(); track disciplina.clave) {
+    <li>
+      <a class="tarjeta" [routerLink]="['/canchas/disciplina', disciplina.clave]" [attr.aria-label]="'Ver detalle de ' + disciplina.nombre">
+        <app-foto-referencia [disciplina]="disciplina" />
+        <div class="datos">
+          <div><h3>{{ disciplina.nombre }}</h3><span>{{ disciplina.superficie }}</span></div>
+          <i class="flecha" aria-hidden="true">↗</i>
+        </div>
+      </a>
+    </li>
+  }
+</ul>

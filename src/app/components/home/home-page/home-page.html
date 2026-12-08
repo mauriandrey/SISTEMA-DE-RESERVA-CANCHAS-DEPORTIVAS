@@ -1,0 +1,22 @@
+<div class="ancho inicio">
+  <section class="portada" aria-labelledby="titulo-inicio">
+    <div class="visual"><app-foto-referencia [disciplina]="portada" [prioritaria]="true" /></div>
+    <div class="introduccion">
+      <p class="campus"><span class="pin" aria-hidden="true"></span> Quito</p>
+      <h1 id="titulo-inicio">Reserva<br><em>tu cancha.</em></h1>
+      <p class="bajada">Elige tu disciplina y consulta los horarios de las canchas deportivas del campus.</p>
+      <div class="acciones">
+        <a routerLink="/disponibilidad" class="btn accion-portada">Consultar disponibilidad <span aria-hidden="true">→</span></a>
+        <a routerLink="/canchas" class="btn segunda-portada">Ver canchas</a>
+      </div>
+    </div>
+    <span class="credito">Fútbol 11 · Imagen de referencia</span>
+  </section>
+  <section class="disciplinas" aria-labelledby="titulo-disciplinas">
+    <div class="encabezado">
+      <h2 id="titulo-disciplinas">Elige tu disciplina</h2>
+      <a routerLink="/canchas" class="enlace">Ver todas las disciplinas <span aria-hidden="true">→</span></a>
+    </div>
+    <app-lista-disciplinas [disciplinas]="destacadas" />
+  </section>
+</div>

@@ -1,0 +1,45 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/admin/reservas" queryParamsHandling="preserve">← Volver a reservas</a>
+  @if (aviso()) { <p class="alert alert-success" role="status">{{ aviso() }}</p> }
+  @if (accion.mensaje()) { <p class="alert alert-danger" role="alert">{{ accion.mensaje() }}</p> }
+  @let vista = consulta.estado();
+  @switch (vista.estado) {
+    @case ('cargando') { <p role="status">Consultando datos…</p> }
+    @case ('error') {
+      <p class="alert alert-danger" role="alert">{{ vista.mensaje }}</p>
+      <button type="button" class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar consulta</button>
+    }
+    @case ('listo') {
+      @let r = vista.datos.reserva;
+      <h1>Reserva #{{ r.id }}</h1>
+      <div class="ficha-deportiva"><article class="panel-deportivo">
+        <h2>{{ vista.datos.cancha.nombre }}</h2><app-estado-reserva [estado]="r.estado" />
+        <dl class="datos-reserva">
+          <dt>Responsable</dt><dd>{{ vista.datos.responsable.username }}</dd>
+          <dt>Disciplina</dt><dd>{{ guia.nombre(r.disciplina) }}</dd>
+          <dt>Fecha</dt><dd>{{ fechaLocal(r.fecha) }}</dd>
+          <dt>Horario</dt><dd>{{ hora(r.horaInicio) }} a {{ hora(r.horaFin) }} · {{ r.duracion }} h</dd>
+          <dt>Implementos distintos</dt><dd>{{ r.utileria.length }}</dd>
+          <dt>Creada</dt><dd>{{ r.creado | date:'dd/MM/yyyy HH:mm' }}</dd>
+          <dt>Modificada</dt><dd>{{ r.modificado | date:'dd/MM/yyyy HH:mm' }}</dd>
+        </dl>
+        <div class="acciones-reserva">
+          <a class="btn btn-primary" [routerLink]="['/admin/reservas', r.id, 'utileria']">Gestionar implementos</a>
+          <a class="btn btn-outline-primary" [routerLink]="['/admin/reservas', r.id, 'editar']" queryParamsHandling="preserve">Editar reserva</a>
+        </div>
+      </article><figure><app-foto-referencia [disciplina]="guia.referencia(r.disciplina)" [prioritaria]="true" />
+        <figcaption>Cancha de referencia · {{ guia.nombre(r.disciplina) }}</figcaption></figure></div>
+      <div class="acciones-reserva">
+        @if (cancelable(r) && !confirmar()) { <button class="btn btn-outline-danger" (click)="confirmar.set(true)">Cancelar reserva</button> }
+        <a class="enlace text-danger" [routerLink]="['/admin/reservas', r.id, 'eliminar']" queryParamsHandling="preserve">Eliminar reserva</a>
+      </div>
+      @if (cancelable(r) && confirmar()) {
+        <section class="alert alert-warning mt-3"><h3>¿Cancelar la reserva #{{ r.id }}?</h3>
+          <p>Se liberarán el horario y las unidades comprometidas. Podrás consultar la reserva cancelada y sus implementos.</p>
+          <div class="acciones-reserva"><button class="btn btn-outline-primary" [disabled]="accion.ocupada()" (click)="confirmar.set(false)">Mantener reserva</button>
+            <button class="btn btn-danger" [disabled]="accion.ocupada() || accion.incierta()" (click)="cancelar(r)">Confirmar cancelación</button></div>
+        </section>
+      } @else if (r.estado === 'CONFIRMADA' && !cancelable(r)) { <p role="status">El horario ya comenzó. El plazo de cancelación terminó.</p> }
+    }
+  }
+</section>

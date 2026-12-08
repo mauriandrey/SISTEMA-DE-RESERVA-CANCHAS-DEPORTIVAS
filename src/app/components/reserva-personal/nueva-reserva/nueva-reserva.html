@@ -1,0 +1,37 @@
+<section class="ancho pagina">
+  <a routerLink="/disponibilidad" [queryParams]="seleccion?.consulta" class="enlace volver">← Volver a disponibilidad</a>
+  <h1>{{ revision() ? 'Revisar reserva' : 'Nueva reserva' }}</h1>
+  @if (error()) { <p role="alert" class="alert alert-danger">{{ error() }}</p> }
+  @if (borrador.envio() === 'incierto') {
+    <p class="alert alert-warning" role="alert">Comprueba en Mis reservas si la solicitud quedó registrada antes de repetirla.</p>
+    <a routerLink="/mis-reservas" class="btn btn-primary">Consultar mis reservas</a>
+  } @else if (!seleccion) {
+    <p>Elige una cancha y un bloque horario para comenzar.</p><a routerLink="/disponibilidad" class="btn btn-primary">Buscar horarios</a>
+  } @else {
+    <div class="panel-deportivo"><h2>{{ seleccion.cancha.nombre }}</h2>
+      <p>{{ guia.nombre(seleccion.consulta.disciplina) }} · {{ fechaLocal(seleccion.consulta.fecha) }} · {{ hora(seleccion.bloque.inicio) }} a {{ hora(seleccion.bloque.fin) }} · {{ seleccion.consulta.duracion }} h</p>
+    </div>
+    @let inv = consulta.estado();
+    @if (inv.estado === 'cargando') { <p role="status">Comprobando el bloque y la utilería…</p> }
+    @else if (inv.estado === 'error') { <p role="alert" class="alert alert-danger">{{ inv.mensaje }}</p><button class="btn btn-outline-primary" (click)="consulta.actualizar()">Reintentar consulta</button> }
+    @else if (!inv.datos) {
+      <p role="alert" class="alert alert-warning">El bloque elegido ya no está disponible.</p>
+      <a class="btn btn-primary" routerLink="/disponibilidad" [queryParams]="seleccion.consulta">Buscar otro bloque</a>
+    } @else if (!revision()) {
+      <h2>Utilería opcional</h2><p>Puedes continuar sin implementos. Las cantidades disponibles corresponden al intervalo elegido.</p>
+      @if (inv.datos.implementos.length) {
+        <div class="table-responsive"><table class="table"><thead><tr><th>Implemento</th><th>Disponibles</th><th>Cantidad</th></tr></thead><tbody>
+        @for (f of inv.datos.implementos; track f.implemento.id) {
+          <tr><th scope="row">{{ f.implemento.nombre }}</th><td>{{ f.disponibles }}</td><td><input class="cantidad" #entrada type="number" min="0" step="1" [max]="f.disponibles" [disabled]="f.disponibles < 1" [value]="cantidades()[f.implemento.id] ?? '0'" [attr.aria-label]="'Cantidad de ' + f.implemento.nombre" (input)="cambiarCantidad(f.implemento.id, entrada)"></td></tr>
+        }</tbody></table></div>
+      } @else { <p role="status">No hay implementos compatibles en este intervalo.</p> }
+      <button class="btn btn-primary" [disabled]="borrador.envio() !== 'libre'" (click)="revisar(inv.datos.implementos)">Revisar reserva</button>
+    } @else {
+      <div class="panel-deportivo"><h2>Implementos solicitados</h2>
+      @for (f of seleccionados(inv.datos.implementos); track f.implemento.id) { <p>{{ f.implemento.nombre }} · {{ cantidades()[f.implemento.id] }} unidades</p> } @empty { <p>Sin utilería.</p> }
+      <p>La disponibilidad se comprueba al confirmar.</p></div>
+      <div class="acciones-reserva"><button class="btn btn-outline-primary" [disabled]="borrador.envio() === 'enviando'" (click)="revision.set(false)">Editar implementos</button>
+      <button class="btn btn-primary" [disabled]="borrador.envio() === 'enviando'" (click)="confirmar()">{{ borrador.envio() === 'enviando' ? 'Confirmando…' : 'Confirmar reserva' }}</button></div>
+    }
+  }
+</section>

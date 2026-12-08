@@ -1,0 +1,19 @@
+<section class="ancho pagina">
+  <a class="enlace volver" routerLink="/canchas"><span aria-hidden="true">←</span> Volver a canchas</a>
+  @if (disciplina(); as ficha) {
+    <div class="detalle">
+      <figure>
+        <app-foto-referencia [disciplina]="ficha" [prioritaria]="true" />
+        <figcaption>Imagen de referencia de {{ ficha.nombre }}</figcaption>
+      </figure>
+      <div class="ficha">
+        <h1>{{ ficha.nombre }}</h1>
+        <dl><dt>Superficie de juego</dt><dd>{{ ficha.superficie }}</dd></dl>
+        <a class="btn btn-primary" routerLink="/disponibilidad" [queryParams]="{ disciplina: ficha.clave.toUpperCase().replace('-', '_') }">Consultar disponibilidad <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  } @else {
+    <h1>Disciplina no encontrada</h1>
+    <p class="resumen">Regresa a la lista de canchas para elegir una disciplina disponible en la guía.</p>
+  }
+</section>

@@ -1,0 +1,8 @@
+.datos-reserva dd { min-width: 0; overflow-wrap: anywhere; }
+.referencia-persona { padding-top: 2.25rem; background: var(--superficie); text-align: center; }
+.tarjeta-perfil { position: relative; width: 9rem; height: 6rem; margin: 0 auto 1.25rem; border: 2px solid var(--accion); border-radius: .65rem; background: #e8f1eb; }
+.tarjeta-perfil span, .tarjeta-perfil span::after, .tarjeta-perfil i { position: absolute; display: block; background: var(--accion); }
+.tarjeta-perfil span { left: 1.45rem; top: 1.25rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; }
+.tarjeta-perfil span::after { content: ''; top: 1.5rem; left: -.55rem; width: 2.45rem; height: 1.35rem; border-radius: 2rem 2rem .35rem .35rem; }
+.tarjeta-perfil i { left: 4.45rem; top: 2rem; width: 3rem; height: .3rem; border-radius: .3rem; box-shadow: 0 1rem var(--accion); }
+.referencia-persona figcaption { border-top: 1px solid var(--borde); }
